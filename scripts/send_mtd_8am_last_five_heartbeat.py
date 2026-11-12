@@ -7,6 +7,8 @@ sample rendering does not refresh the production analytics artifact.
 from __future__ import annotations
 
 import importlib.util
+import html
+import re
 import json
 import os
 import sys
@@ -20,7 +22,7 @@ ANALYTICS = STATE.with_name("mtd-sales-analytics.json")
 ANALYTICS_MODULE = STATE.with_name("mtd_sales_analytics.py")
 EASTERN = ZoneInfo("America/New_York")
 RECAP_LIMIT = 30
-DISCORD_CHUNK_LIMIT = 1900
+DISCORD_CHUNK_LIMIT = 1800
 sys.path.insert(0, str(STATE.parent))
 from mcfarlane_wallet_aliases import alias_for_wallet
 
@@ -53,6 +55,21 @@ def buyer_text(sale, aliases):
     return "Buyer not recorded"
 
 
+def seller_text(sale, aliases):
+    # Resolve at render time; cached sale tags may have been renamed or removed.
+    wallet = str(sale.get("seller_wallet") or sale.get("seller") or "").split(":")[-1].strip().lower()
+    if len(wallet) != 42 or not wallet.startswith("0x") or any(c not in "0123456789abcdef" for c in wallet[2:]):
+        return "Unknown"
+    label = alias_for_wallet(wallet, aliases if isinstance(aliases, dict) else {})
+    if not label:
+        return "..." + wallet[-9:]
+    # A name tag is data, never Discord markup, a mention, or a raw wallet.
+    label = " ".join(html.unescape(label).split())
+    label = re.sub(r"0x[0-9a-fA-F]{40}", lambda match: "..." + match[0][-9:].lower(), label, flags=re.IGNORECASE)
+    label = re.sub(r"([\\\\`*_{}\[\]()<>~|])", r"\\\1", label)
+    return label.replace("@", "@\u200b")
+
+
 def load_analytics(module_path):
     spec = importlib.util.spec_from_file_location("mtd_sales_heartbeat_analytics", module_path)
     if spec is None or spec.loader is None:
@@ -72,7 +89,7 @@ def render(state, aliases):
         name = collection.get("display_name") or sale.get("collection") or "Unknown collection"
         price = sale.get("price") or (sale.get("payment") or {}).get("value") or "Unknown"
         sold = str(sale.get("date") or "").replace("T", " ")[:16] or "time not recorded"
-        lines.append(f"• {sold} - {sale.get('rarity') or 'Unknown'} - {price} POL ({usd_text(sale.get('usd_amount'))}) - {name} - Buy: {buyer_text(sale, aliases)}")
+        lines.append(f"• {sold} - {sale.get('rarity') or 'Unknown'} - {price} POL ({usd_text(sale.get('usd_amount'))}) - {name} - Buy: {buyer_text(sale, aliases)} - Seller: {seller_text(sale, aliases)}")
     if not sales:
         lines.append("• No saved completed sales.")
     return "\n".join(lines) + "\n"
@@ -81,17 +98,21 @@ def render(state, aliases):
 def render_chunks(state, aliases, limit=DISCORD_CHUNK_LIMIT):
     """Split only on transaction boundaries; never silently drop saved rows."""
     lines = render(state, aliases).rstrip("\n").split("\n")
+    continued = "**MTD Sales Alert — 8 AM heartbeat (last 30, continued)**"
     chunks = []
-    current = []
-    for line in lines:
-        candidate = "\n".join([*current, line])
-        if current and len(candidate) > limit:
+    current = [lines[0]]
+    for line in lines[1:]:
+        candidate = "\n".join([*current, line]) + "\n"
+        if len(candidate) > limit:
+            if len(current) == 1:
+                raise ValueError("Heartbeat row exceeds Discord chunk limit")
             chunks.append("\n".join(current) + "\n")
-            current = ["**MTD Sales Alert — 8 AM heartbeat (last 30, continued)**", line]
+            current = [continued, line]
+            if len("\n".join(current) + "\n") > limit:
+                raise ValueError("Heartbeat row exceeds Discord chunk limit")
         else:
             current.append(line)
-    if current:
-        chunks.append("\n".join(current) + "\n")
+    chunks.append("\n".join(current) + "\n")
     return chunks
 
 

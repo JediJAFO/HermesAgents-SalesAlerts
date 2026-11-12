@@ -86,7 +86,7 @@ Required engineering work before claiming resilient coverage:
 6. Repair the scheduled backup environment and verify a remote commit separately.
 
 <!-- automated-drift:start -->
-**Observed implementation fingerprint:** `8984fadcad00526d68c34903d08caf09d750d3e01bcdf8096ddc1c0f12f07795`
+**Observed implementation fingerprint:** `12c5fd4017cd2ae4015bdb3337e634c1395b10b129c53b0718960975e3b785cd`
 **Automated drift status:** changed or unreviewed; substantive review required. Hash comparison is not a requirements review.
 <!-- automated-drift:end -->
 
@@ -109,3 +109,59 @@ The earlier dated review above is historical; its saved counts, schedules, test 
 - `scripts/mtd_sales_analytics_portal.py`
 - `scripts/launch_mtd_listing_wallets.py`
 - `scripts/mtd_listing_wallets.py`
+
+
+## Mint Analytics — source/dependency requirements refresh, November 11, 2026
+
+This section records the installed November 10 presentation contract and explicit
+source coverage. It is not a new behavioral acceptance run, complete historical
+PRD review, blockchain-completeness claim, or proof of GitHub publication.
+
+- Mint Analytics is a separate saved-only view at `/mint` on the existing Basic
+  Analytics listener (8777), exposed through the management hub. Basic retains
+  its own table. `mtd_basic_analytics_portal.py` dynamically imports
+  `mtd_mint_analytics_portal.py`; that wrapper uses `mtd_mint_statistics.py` and
+  the pure `mtd_mint_activity.py` renderer. The statistics projection depends on
+  `mtd_supply.py`; its saved metadata/filter integration uses Basic Analytics.
+- `ensure_mtd_management_portals.py` launches the explicit statistics refresh
+  worker nonblocking. Only that worker refreshes the derived saved summary;
+  page loads and 15-second polls read saved projections, do not collect, seed a
+  ledger, call marketplace APIs, or send notifications. Existing collector and
+  scheduler policies are unchanged. Stale/missing projection status must remain
+  visible rather than silently turning page requests into collection work.
+- Units are NFT quantities, not POL currency or transaction counts. Burns are
+  not subtracted. Known Redemption and Craft/BAF contract rosters, including
+  disabled entries, are excluded by exact contract union; unknown purposes are
+  not inferred. `mtd_reclassification.py` and its UI dependency are included
+  because the existing analytics/roster tooling imports them. Their privileged
+  operations are NOT invoked or newly authorized by this source refresh.
+- Category, rarity and first-indexed-mint-year filters select collection scope;
+  the year is not an event-date truncation. Collection labels are chronological
+  by the full collection's first observed positive saved mint, then name and
+  exact contract for ties. This is not an official launch date.
+- The chart uses zero-safe log(1 + quantity), discloses the nonlinear axis and
+  preserves exact quantities in point details and daily drilldown. Actual plot
+  height is 620 pixels, doubled from 310. Lower ticks 0/1/10/100/1000 remain;
+  two largest distinct eligible daily quantities above 1000 are derived from
+  current filtered evidence. 4,394 and 2,888 were November 10 snapshot examples,
+  never fixed axis constants. Close tick labels retain truthful markers/leaders.
+- No chart-internal vertical clipping or maximum-height cap is permitted.
+  Horizontal scrolling stays contained and responsive. Pointer selection,
+  dropdown selection and keyboard Enter/Space support collection highlighting
+  and positive-quantity Eastern-date daily tables with exact totals. Saved-only
+  15-second polling preserves eligible selection and horizontal scroll; changed
+  filters clear an out-of-scope collection. Empty results and zero quantities
+  remain safe. Saved gaps are evidence absence, not proof of no on-chain mints.
+- Restore layout must preserve all three Mint modules, Basic wrapper, supply
+  engine/metadata, watchdog launcher, shared reclassification dependencies and
+  six explicit Mint Python regression sources. These use the already recorded
+  Python standard-library/Decimal/SQLite/zoneinfo baseline and existing shared
+  dependencies; no new third-party package is required by these three modules.
+  Keep timezone data available to the exact selected interpreter.
+- Browser acceptance scripts depend on private saved projections or generated
+  verification fixtures under notes; they are deliberately not added to the
+  source-only manifest as if self-contained offline tests. Prior real-browser
+  acceptance remains historical evidence, not a new clean-host/browser rebuild
+  certification. No runtime JSON, SQLite ledger, rosters, captured fixtures,
+  keys, notes, logs or environments are included. Restore schedules stay
+  disabled; actual snapshot/DOCX generation, commit and push remain nightly-only.
