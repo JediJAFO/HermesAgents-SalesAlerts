@@ -86,7 +86,7 @@ Required engineering work before claiming resilient coverage:
 6. Repair the scheduled backup environment and verify a remote commit separately.
 
 <!-- automated-drift:start -->
-**Observed implementation fingerprint:** `12c5fd4017cd2ae4015bdb3337e634c1395b10b129c53b0718960975e3b785cd`
+**Observed implementation fingerprint:** `0379ca0c87f16fd5a018517d9f36a8e261a3265c136c1f9c2aff8c5d8cf6d570`
 **Automated drift status:** changed or unreviewed; substantive review required. Hash comparison is not a requirements review.
 <!-- automated-drift:end -->
 

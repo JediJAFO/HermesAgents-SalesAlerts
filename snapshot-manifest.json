@@ -1,8 +1,8 @@
 {
   "kind": "sales",
   "files": {
-    "McFarlane_DC_Sales_Alerts_PRD.docx": "e1f68d7d5a4c8677ce726b42e43fadf88021452a84f1f59c64e2c0836b25fdf2",
-    "McFarlane_DC_Sales_Alerts_PRD.md": "db1b36d64d2f9f4c8287ef8124f3463aed8d9548933904b4a8cbb24889dc404a",
+    "McFarlane_DC_Sales_Alerts_PRD.docx": "aecfb58e717fc271afcaab741fce09a73ed321b714dce888eda99250dcbfcadb",
+    "McFarlane_DC_Sales_Alerts_PRD.md": "2f5119085be80abf68fa5e1c77d1591cb1e7d86940a6fd07acce7142d3e70b64",
     "RESTORE.md": "0d85d15030655272a8073380e164c5287bc677d4b631f18101d2a937150155f2",
     "price-watches/mcfarlane_wallet_aliases.py": "61e4c22bb18eb2d94272a5ae5d6a07d9e639be326b5c45714465b991d3273062",
     "price-watches/mtd_sales_history.py": "768ac81111cef3ec9670af3ee6eef9187ccda93c70d419807a974db197a7cb38",
@@ -11,7 +11,7 @@
     "scripts/audit_mtd_wallet_aliases.py": "928ccfe09967886196c115e0357e849853210dfde6cc06f44c160265426e6971",
     "scripts/backup-mtd-sales-alerts.py": "f59bd78027132c1c4272d063bfa90de7860b3bbb71099310e94c95cdf2569254",
     "scripts/enrich_mtd_dc_metadata.py": "e78d17ecba68feaed4795931893f5658497cd104422a87a3c475cca28b00fc3d",
-    "scripts/monitor_backup.py": "dfc2e13324575967e96e8d6e6324fc1534e93a7592342b4be2445504286f6158",
+    "scripts/monitor_backup.py": "a11abfd05ef61c95677938e20336e860ab490b5d64723f22312f396a9c7c0a77",
     "scripts/monitor_backup_manifest.json": "7f62a9f40069cca7f05b80cb8db3669b5d749aef904bb908a4ff98bbab331c14",
     "scripts/refresh-mcfarlane-prds.py": "0ca2f6e7f603a59247b77f1c361725b8737a9099032bf1fc4f7ddb71528c8033",
     "scripts/report_mtd_wallet_alias_audit.py": "ec77fcf00eb8dcd05ee5ffed175232c58e373b01766fa5290ada0c061537fb04",
