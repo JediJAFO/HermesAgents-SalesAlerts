@@ -1,12 +1,12 @@
 {
   "kind": "sales",
   "files": {
-    "McFarlane_DC_Sales_Alerts_PRD.docx": "aecfb58e717fc271afcaab741fce09a73ed321b714dce888eda99250dcbfcadb",
-    "McFarlane_DC_Sales_Alerts_PRD.md": "2f5119085be80abf68fa5e1c77d1591cb1e7d86940a6fd07acce7142d3e70b64",
+    "McFarlane_DC_Sales_Alerts_PRD.docx": "63d8533be28f8eafe3cd3429cfade0f7c8da20406ee17c525ac2082f5c95e0fb",
+    "McFarlane_DC_Sales_Alerts_PRD.md": "eb4f9636debc27e139fb879263f54286f69a8b46331dd8fc7efe19772eea14f1",
     "RESTORE.md": "0d85d15030655272a8073380e164c5287bc677d4b631f18101d2a937150155f2",
     "price-watches/mcfarlane_wallet_aliases.py": "61e4c22bb18eb2d94272a5ae5d6a07d9e639be326b5c45714465b991d3273062",
     "price-watches/mtd_sales_history.py": "768ac81111cef3ec9670af3ee6eef9187ccda93c70d419807a974db197a7cb38",
-    "price-watches/run_mcfarlane_dc_sales.py": "9fb565dfe0cb3171abef8d5ed38b0ebb904a6a87c2547c1a6ad2aa48ab689bc4",
+    "price-watches/run_mcfarlane_dc_sales.py": "fc74ba0e3c1661fee2418716d71e1cc78c84f2cfccd0fcfb3ccd9385a3207b5a",
     "restore-config.json": "383a26e7c261864d8eb3aebb35de6585e50f8f0c3b00b0da5c71becb65943583",
     "scripts/audit_mtd_wallet_aliases.py": "928ccfe09967886196c115e0357e849853210dfde6cc06f44c160265426e6971",
     "scripts/backup-mtd-sales-alerts.py": "f59bd78027132c1c4272d063bfa90de7860b3bbb71099310e94c95cdf2569254",

@@ -86,7 +86,7 @@ Required engineering work before claiming resilient coverage:
 6. Repair the scheduled backup environment and verify a remote commit separately.
 
 <!-- automated-drift:start -->
-**Observed implementation fingerprint:** `0379ca0c87f16fd5a018517d9f36a8e261a3265c136c1f9c2aff8c5d8cf6d570`
+**Observed implementation fingerprint:** `7beece4a3b6e1410730373e28d51b80866f9ccf3feaaeb92b885726e585fa627`
 **Automated drift status:** changed or unreviewed; substantive review required. Hash comparison is not a requirements review.
 <!-- automated-drift:end -->
 
@@ -165,3 +165,75 @@ PRD review, blockchain-completeness claim, or proof of GitHub publication.
   certification. No runtime JSON, SQLite ledger, rosters, captured fixtures,
   keys, notes, logs or environments are included. Restore schedules stay
   disabled; actual snapshot/DOCX generation, commit and push remain nightly-only.
+
+## Public statistics source contract — December 11, 2026
+
+- The upstream saved-only exporter `scripts/mtd_dc_sales_mint_basic_export.py`
+  owns `price-watches/mtd-public-stats/dc-sales-mint-basic.json`, source ID
+  `mtd.dc-sales-mint-basic`. Checklist alone owns ingestion, presentation and
+  public publication; an upstream local write is not a website deployment.
+- Schema version 6 retains 35 approved mint/supply metrics: five recent original-release
+  gross minted totals, ten largest collection net remaining totals, ten Most
+  Rare named variants, and ten Most Abundant named variants. Original-release
+  and largest-collection selection retain their exact redemption/craft roster
+  exclusions; both named-variant rankings include crafts/redemptions and all
+  categories. Do not substitute collection totals for named-variant counts.
+- Display label: **Top 10 Most Abundant Digital Figures**. Its columns match
+  Most Rare: full variant name, rarity and remaining NFT units. Group accepted
+  per-asset minted minus burned quantities by exact catalog identity after the
+  approved exact-token name projection; keep raw metadata and rarity unchanged.
+  Include positive balances only, ordered descending by units then ascending
+  catalog slot ID. `rankings.mostAbundant` has count 10 and order
+  `remaining_units_descending`; IDs use `variant.abundant-remaining-units:`.
+- Each metric retains stable identity, unit, scope/window, actual source-as-of
+  time and accepted-provider coverage. Completed provider queries are not proof
+  of every historical on-chain event; `blockchainComplete` remains false.
+  Never infer zero events from a quarantined request or missing accepted page.
+- Existing no-agent job `49046e08df00` maintains those four metric families
+  nightly at 22:00 America/New_York using accepted saved data only. No
+  provider/model work, notifications or publication is performed by the exporter. One coherent variant aggregation
+  supplies both rankings. Latest-generation acceptance, metadata/basis binding,
+  source fences, output mutex and atomic replacement retain last-good data on
+  failure. Semantically unchanged rechecks preserve exact bytes and mtime.
+- The approved initial addition preserves all prior 25 metric objects and their
+  provenance exactly. Future nightly refreshes maintain all four families;
+  unchanged individual metrics retain their previous evidence fields. Consumer
+  adapters must explicitly support schema 6 and select families by ID prefix,
+  not positional slices. DOCX generation and backups remain separately owned.
+
+
+- `latestSales` is a separate stable `sales.latest-ten` section (unit
+  `sale_events`), not five extra supply metrics. Its `value` has exactly ten
+  newest saved, confirmed, non-reverted sale events across all configured
+  categories, ordered by precise event time descending then activity ID
+  ascending. Duplicate activity IDs are reconciled; separate sales of the same
+  variant remain separate rows. Public entries contain only `variantName`,
+  `rarity`, exact decimal-string `price`, original `currency`, and Eastern
+  `date` (`YYYY-MM-DD`, no time). No currency conversion, wallets, aliases,
+  token/transaction/activity IDs or edition numbers are exposed.
+- Resolve variant/rarity through the exact version-matched saved asset-to-slot
+  map and catalog. An unmapped new token may use only an unambiguous exact
+  contract/rarity/saved-name catalog match after approved name projection and
+  terminal-edition normalization. No collection-name substitution, rarity
+  guessing, skipped unresolved newest events or provider enrichment is allowed.
+  Invalid/conflicting prices, identities, labels, dates or catalog versions
+  retain the last-good file; eligible event times cannot follow sourceAsOf.
+- The actual collector `price-watches/run_mcfarlane_dc_sales.py`, invoked by
+  `scripts/run_mtd_sales_monitor.py` in existing job `02dcd49b6e27`, calls the
+  owned saved-only refresh only AFTER a successful atomic sales-state commit,
+  both with new sales and after a verified no-new-sales check. The existing
+  midnight/08:00/12:00/16:00/20:00 periodic sales cadence is unchanged. No hook
+  runs after a failed fetch, invalid response or failed state save. Hook failure
+  or mutex contention must not undo sales history, cursors, dedupe or delivery.
+- Sales-only refresh reads saved sales/catalog/map and the current public
+  snapshot under the same output mutex; it never opens the supply SQLite or
+  recomputes the 35 mint/supply metrics. Thus mint-publication holds do not
+  block independently valid latest-sales updates. Sales-only schema1/2/3 input
+  is rejected unchanged; nightly full refresh can migrate it to complete
+  schema6. Nightly generation cannot drop latestSales or downgrade schema6.
+- Compare meaningful public data before writing. Repeated sales checks that
+  change only source-check timestamps preserve all output bytes, mtime and
+  original latestSales sourceAsOf. Other-family changes retain an unchanged
+  sales section's original provenance. Validate both sections and source-file
+  identity/content fences before atomic replacement. Scheduled execution is
+  deterministic/no-agent, with no added provider calls or schedule changes.

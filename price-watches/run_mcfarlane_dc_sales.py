@@ -83,6 +83,26 @@ def merge_completed_sales(state,normalized,as_of=None):
     seen=state.get('seen_activity_ids') if isinstance(state.get('seen_activity_ids'),list) else []
     state['seen_activity_ids']=list(dict.fromkeys([*seen,*[str(_activity_id(row)) for row in normalized if _activity_id(row)]]))[-SEEN_LIMIT:]
     return state
+def refresh_public_sales():
+    """Best-effort saved-only hook, after sales commit; never affects delivery."""
+    from pathlib import Path
+    import importlib.util
+    scripts=Path(__file__).resolve().parents[1]/'scripts'
+    home=Path(STATE).absolute().parent.parent
+    try:
+        # Load the owned exporter by exact file, not a provider or child process.
+        # A fixture STATE gets fixture catalog paths, never production fallthrough.
+        spec=importlib.util.spec_from_file_location('mtd_owned_public_sales_export',scripts/'mtd_dc_sales_mint_basic_export.py')
+        module=importlib.util.module_from_spec(spec)
+        sys.path.insert(0,str(scripts))
+        try:spec.loader.exec_module(module)
+        finally:sys.path.remove(str(scripts))
+        catalog=None if home==scripts.parent else home/'catalog/checklist.json'
+        return module.refresh_sales(home,catalog_path=catalog)
+    except Exception as error:
+        print('MTD saved public sales refresh held: '+type(error).__name__,file=sys.stderr)
+        return 'error'
+
 def main():
     state=load(STATE); aliases=load(ALIASES); rates=load(RATES)
     key=os.environ.get('RARIBLE_API_KEY')
@@ -123,7 +143,7 @@ def main():
     uniq={a.get('id'):a for a in fresh if a.get('id')}; fresh=list(uniq.values())
     if not fresh:
         state['last_successful_check_at']=now(); state['last_activity_search_status']='verified: HTTP 200 parsed; no qualifying new sales'; state['last_activity_search_attempt_at']=state['last_successful_check_at']; state.pop('last_activity_search_failed_at',None); state.pop('http400_retry',None)
-        atomic(STATE,state); print('MTD DC Sales Alert — update completed; no new sales activity since the last review.'); return
+        atomic(STATE,state); refresh_public_sales(); print('MTD DC Sales Alert — update completed; no new sales activity since the last review.'); return
     # oldest first. Enrich collection only if absent display metadata, then item.
     fresh.sort(key=lambda x:x.get('date',''))
     out=[]; normalized=[]
@@ -167,5 +187,5 @@ def main():
     merge_completed_sales(state,normalized)
     newest=max(fresh,key=lambda x:x.get('date','')); state['last_activity_search_cursor']=newest.get('cursor',state.get('last_activity_search_cursor')); state['last_successful_check_at']=now(); state['last_activity_search_status']='verified: HTTP 200 parsed; '+str(len(normalized))+' qualifying new sales'; state['last_activity_search_attempt_at']=state['last_successful_check_at']; state.pop('last_activity_search_failed_at',None); state.pop('http400_retry',None)
     state['pending_whatsapp_sale_alert']={'activity_ids':[a['activity_id'] for a in normalized],'alert_text':'\r\n'.join(out),'delivered':False,'created_at':now()}
-    atomic(STATE,state); print('\r\n'.join(out))
+    atomic(STATE,state); refresh_public_sales(); print('\r\n'.join(out))
 if __name__=='__main__': main()
