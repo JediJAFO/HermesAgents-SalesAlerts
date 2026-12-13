@@ -1,8 +1,8 @@
 {
   "kind": "sales",
   "files": {
-    "McFarlane_DC_Sales_Alerts_PRD.docx": "63d8533be28f8eafe3cd3429cfade0f7c8da20406ee17c525ac2082f5c95e0fb",
-    "McFarlane_DC_Sales_Alerts_PRD.md": "eb4f9636debc27e139fb879263f54286f69a8b46331dd8fc7efe19772eea14f1",
+    "McFarlane_DC_Sales_Alerts_PRD.docx": "72bf52d3e98ba5673a3638f09b045280f3f6f5f2fb15d8dd579005ecef24aa83",
+    "McFarlane_DC_Sales_Alerts_PRD.md": "ab312800aeb2dc3bd6095cb039b74b610d144c2d9121f8a4b0badb82ec3d2ada",
     "RESTORE.md": "0d85d15030655272a8073380e164c5287bc677d4b631f18101d2a937150155f2",
     "price-watches/mcfarlane_wallet_aliases.py": "61e4c22bb18eb2d94272a5ae5d6a07d9e639be326b5c45714465b991d3273062",
     "price-watches/mtd_sales_history.py": "768ac81111cef3ec9670af3ee6eef9187ccda93c70d419807a974db197a7cb38",

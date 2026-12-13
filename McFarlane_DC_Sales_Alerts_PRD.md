@@ -237,3 +237,19 @@ PRD review, blockchain-completeness claim, or proof of GitHub publication.
   sales section's original provenance. Validate both sections and source-file
   identity/content fences before atomic replacement. Scheduled execution is
   deterministic/no-agent, with no added provider calls or schedule changes.
+- CLI failures retain `status=error` and exit status 1. Private scheduled stdout
+  now adds a static allowlisted `reason` code and trusted workflow `stage`.
+  Exact known exception types retain their names; unknown types/reasons use
+  safe generic values. Optional `collection` (canonical public collection ID)
+  and positive integer `generation` are emitted only for recognized row guards
+  in the actual trusted raising frame, never borrowed from stale outer loops.
+- Diagnostics perform no I/O or SQL, do not mutate/stringify errors, and expose
+  no raw exception messages, traceback, paths, URLs, wallet/party/alias data,
+  token/activity IDs or source payloads. Formatter failure falls back to the
+  safe original error class/status with exit 1. Success, busy and no-change
+  output remains unchanged. Diagnostic context stays out of public JSON.
+- This logging change does not retry, downgrade a generation, clear a guard,
+  change schedules or relax validation. A newly observed missing-publication
+  failure does not establish the cause of an older generic ExportError record;
+  retain historical receipts and distinguish current from historical evidence.
+
