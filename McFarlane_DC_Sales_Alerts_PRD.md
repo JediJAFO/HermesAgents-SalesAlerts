@@ -248,8 +248,28 @@ PRD review, blockchain-completeness claim, or proof of GitHub publication.
   token/activity IDs or source payloads. Formatter failure falls back to the
   safe original error class/status with exit 1. Success, busy and no-change
   output remains unchanged. Diagnostic context stays out of public JSON.
-- This logging change does not retry, downgrade a generation, clear a guard,
-  change schedules or relax validation. A newly observed missing-publication
-  failure does not establish the cause of an older generic ExportError record;
-  retain historical receipts and distinguish current from historical evidence.
+- Diagnostic formatting itself never retries or relaxes validation. A newly
+  observed failure does not establish the cause of an older generic ExportError
+  record; retain historical receipts and distinguish current/historical evidence.
+- The full CLI refresh now handles only the verified transient case where the
+  newest supply generation is exhausted and accepted, its exact job publication
+  pointer matches, and the rarity publication is not yet present. It requires
+  the original trusted variant guard/frame and valid typed collection/generation
+  identity; identical text from another/helper error is not retry authority.
+- Allow at most five fresh saved-only CLI attempts, with 30-second waits capped
+  to the remaining 180-second monotonic retry window. No new attempt starts at
+  or beyond the deadline, including after oversleep. This is a retry-start/wait
+  budget, not cancellation of an already-running attempt; the unchanged native
+  script timeout remains the outer execution bound. No additional provider
+  calls, generation downgrade, source publication or schedule changes occur.
+- Release the output mutex and SQLite read transaction before waiting, and leave
+  the exception/traceback scope before sleep. Each retry rereads the latest saved
+  catalog, metadata, sales and public snapshot and retains all source fences. A
+  newly published older generation cannot satisfy a newer generation's guard.
+  The direct refresh and sales-only APIs remain one-attempt operations.
+- Metadata-revision, basis, source-fence, malformed-state/pointer, foreign or
+  unknown failures still fail immediately; busy is not retried. Exhausted pending
+  publication retains the last-good bytes/mtime and returns the final safe error
+  with exit 1. Success/no_change output and quiet byte-preservation semantics
+  remain unchanged, with no intermediate wait messages.
 
